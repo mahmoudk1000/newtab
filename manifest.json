@@ -1,25 +1,23 @@
 {
-  "manifest_version": 2,
-  "name": "start-page-colors",
-  "short_name": "start-page-colors",
-  "version": "3.1.1",
+  "manifest_version": 3,
+  "name": "newtab",
+  "short_name": "newtab",
+  "version": "5.1.4",
   "description": "Minimal start page made for elegant look and simple at same time.",
   "author": "mahmoudk1000",
   "icons": {
     "48": "images/icon.png"
   },
-  "background": {
-    "scripts": [
-      "js/time.js",
-      "js/weather.js"
-    ]
-  },
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": [
-    "storage",
-    "tabs",
-    "sessions"
-  ]
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "newtab@mahmoudk1000"
+    }
+  }
 }
