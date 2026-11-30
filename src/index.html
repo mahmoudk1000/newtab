@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newtab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <header class="top-bar">
+      <div class="top-actions">
+        <button id="customize-toggle" type="button" class="btn btn-primary">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span data-design-text-token="label-lg">Customize</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <section aria-label="Daily overview" class="hero-card">
+        <div class="hero-accent-bar" id="hero-accent-bar" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="quote-wrap">
+            <h1 id="quote-text" class="quote-text" data-design-text-token="headline-lg">
+              The internet is, where knowledge flows freely, but so does misinformation.
+            </h1>
+          </div>
+
+          <div class="clock-wrap">
+            <div id="live-clock" class="live-clock" data-design-text-token="display-lg">
+              09:13
+            </div>
+            <div class="meta-row">
+              <span id="live-date" data-design-text-token="label-sm">Sat, 28 Nov</span>
+              <span id="weather-sep" aria-hidden="true">•</span>
+              <span id="weather-display" class="weather-chip" data-design-text-token="label-sm">
+                <svg class="svg-icon-sm weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <span id="weather-text">18°C • Clear</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="search-section" aria-label="Bookmark search">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input id="quick-filter" type="search" placeholder="Search DuckDuckGo… (press / or ?)"
+            aria-label="Search the web or filter bookmarks" class="search-input">
+        </label>
+      </section>
+
+      <section aria-label="Bookmark categories">
+        <div id="categories-grid" class="categories-grid">
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <div id="customize-overlay" class="customize-backdrop hidden">
+    <section id="customize-panel" role="dialog" aria-modal="true" aria-labelledby="customize-panel-title"
+      class="customize-panel">
+      <header class="panel-header">
+        <div>
+          <h2 id="customize-panel-title" class="panel-title" data-design-text-token="headline-md">Customize</h2>
+        </div>
+        <button id="close-customize-btn" type="button" aria-label="Close customization menu" class="btn-icon">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div role="tablist" aria-label="Customization sections" class="tabs-bar">
+        <button id="tab-settings" role="tab" type="button" aria-selected="true" aria-controls="panel-settings"
+          data-tab="settings" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Settings</span>
+        </button>
+
+        <button id="tab-categories" role="tab" type="button" aria-selected="false" aria-controls="panel-categories"
+          data-tab="categories" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+            <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+          </svg>
+          <span data-design-text-token="label-lg">Categories</span>
+        </button>
+
+        <button id="tab-links" role="tab" type="button" aria-selected="false" aria-controls="panel-links"
+          data-tab="links" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Links</span>
+        </button>
+
+        <button id="tab-appearance" role="tab" type="button" aria-selected="false" aria-controls="panel-appearance"
+          data-tab="appearance" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Appearance</span>
+        </button>
+      </div>
+
+      <div id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" class="tab-panel">
+        <label class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Header Quote</span>
+          <textarea id="opt-quote" rows="2" class="field-input"></textarea>
+        </label>
+
+        <div class="inline-grid">
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Weather Location</span>
+            <input id="opt-weather-location" type="text" maxlength="48" placeholder="City, e.g. Alexandria"
+              class="field-input">
+          </label>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Clock Format</span>
+            <div class="setting-row setting-row--compact">
+              <span class="field-hint hint-strong" data-design-text-token="body-sm">24-hour clock</span>
+              <button id="opt-clock-24h" type="button" role="switch" aria-checked="true" aria-label="Use 24-hour clock"
+                class="toggle-switch">
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="field-label" data-design-text-token="label-lg">Show Search Bar</span>
+            <span class="field-hint" data-design-text-token="body-sm">Display the bookmark filter bar directly under
+              the quote box.</span>
+          </div>
+          <button id="opt-show-search" type="button" role="switch" aria-checked="true"
+            aria-label="Show search bar under quote box" class="toggle-switch">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Search Engine</span>
+          <span class="field-hint" data-design-text-token="body-sm">Pressing Enter in the search bar
+            opens a new tab with this engine.</span>
+          <fieldset aria-label="Search engine" class="segmented">
+            <button id="engine-duckduckgo" type="button" data-engine="duckduckgo" aria-pressed="true"
+              class="segmented-btn">
+              <span data-design-text-token="label-lg">DuckDuckGo</span>
+            </button>
+            <button id="engine-google" type="button" data-engine="google" aria-pressed="false"
+              class="segmented-btn">
+              <span data-design-text-token="label-lg">Google</span>
+            </button>
+          </fieldset>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="field-label" data-design-text-token="label-lg">Show Weather</span>
+            <span class="field-hint" data-design-text-token="body-sm">Display the current weather next to the date
+              under the clock.</span>
+          </div>
+          <button id="opt-show-weather" type="button" role="switch" aria-checked="true"
+            aria-label="Show weather next to the date" class="toggle-switch">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="field-label" data-design-text-token="label-lg">Always Show Customize Button</span>
+            <span class="field-hint" data-design-text-token="body-sm">When off, the button in the top-right corner is
+              hidden until you hover over it.</span>
+          </div>
+          <button id="opt-customize-btn-visible" type="button" role="switch" aria-checked="true"
+            aria-label="Always show customize button" class="toggle-switch">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="field-label" data-design-text-token="label-lg">Dark Mode</span>
+            <span class="field-hint" data-design-text-token="body-sm">Switch to a light color scheme. Your
+              current colors are kept and restored when you turn it back on.</span>
+          </div>
+          <button id="opt-dark-mode" type="button" role="switch" aria-checked="true"
+            aria-label="Toggle dark mode" class="toggle-switch">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" class="tab-panel hidden">
+        <div id="manage-categories-list" class="item-list"></div>
+
+        <form id="add-category-form" class="inline-form-card">
+          <span class="field-label" data-design-text-token="label-lg">Add New Category</span>
+          <div class="inline-grid inline-grid--center">
+            <input id="new-cat-name" type="text" required maxlength="24"
+              placeholder="Category name (e.g. DESIGN)" class="field-input">
+            <div class="color-field">
+              <input type="color" id="new-cat-color" value="#96CDFB" class="color-picker"
+                aria-label="Category color picker">
+              <input type="text" id="new-cat-color-hex" maxlength="7" placeholder="#96CDFB"
+                class="field-input field-input-mono cat-color-hex" aria-label="Category color hex value">
+            </div>
+          </div>
+          <div class="row-end">
+            <button type="submit" class="btn btn-primary">
+              <span data-design-text-token="label-lg">Add</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-links" role="tabpanel" aria-labelledby="tab-links" class="tab-panel hidden">
+        <label class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Select Category</span>
+          <select id="links-cat-select" class="field-input"></select>
+        </label>
+
+        <div id="manage-links-list" class="item-list"></div>
+
+        <form id="add-link-form" class="inline-form-card">
+          <span class="field-label" data-design-text-token="label-lg">Add Bookmark Link</span>
+          <div class="inline-grid">
+            <input id="new-link-label" type="text" required maxlength="28" placeholder="Label (e.g. GitHub)"
+              class="field-input">
+            <input id="new-link-url" type="url" required inputmode="url" placeholder="https://github.com"
+              class="field-input field-input-mono">
+          </div>
+          <div class="row-end">
+            <button type="submit" class="btn btn-primary">
+              <span data-design-text-token="label-lg">Add Link</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="tab-panel hidden">
+        <div class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Content Width</span>
+          <fieldset aria-label="Content width" class="segmented">
+            <button id="width-small" type="button" data-width="small" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">Small (1/2)</span>
+            </button>
+            <button id="width-medium" type="button" data-width="medium" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">Medium (2/3)</span>
+            </button>
+            <button id="width-wide" type="button" data-width="wide" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">Wide (2.5/3)</span>
+            </button>
+          </fieldset>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Categories Per Row</span>
+          <span class="field-hint" data-design-text-token="body-sm">How many category cards sit side by side
+            on wide screens; smaller screens use fewer.</span>
+          <fieldset aria-label="Categories per row" class="segmented">
+            <button id="columns-3" type="button" data-columns="3" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">3</span>
+            </button>
+            <button id="columns-4" type="button" data-columns="4" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">4</span>
+            </button>
+            <button id="columns-5" type="button" data-columns="5" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">5</span>
+            </button>
+            <button id="columns-6" type="button" data-columns="6" aria-pressed="false" class="segmented-btn">
+              <span data-design-text-token="label-lg">6</span>
+            </button>
+          </fieldset>
+        </div>
+
+        <div class="inline-grid">
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Background</span>
+            <div class="color-field">
+              <input type="color" id="theme-background" value="#0E141A" class="color-picker"
+                aria-label="Background color picker">
+              <input type="text" id="theme-background-hex" maxlength="7" placeholder="#0E141A"
+                class="field-input field-input-mono cat-color-hex" aria-label="Background color hex value">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Light background</span>
+            <div class="color-field">
+              <input type="color" id="theme-surface" value="#161C22" class="color-picker"
+                aria-label="Light background color picker">
+              <input type="text" id="theme-surface-hex" maxlength="7" placeholder="#161C22"
+                class="field-input field-input-mono cat-color-hex" aria-label="Light background color hex value">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Foreground (text)</span>
+            <div class="color-field">
+              <input type="color" id="theme-foreground" value="#DDE3EC" class="color-picker"
+                aria-label="Foreground color picker">
+              <input type="text" id="theme-foreground-hex" maxlength="7" placeholder="#DDE3EC"
+                class="field-input field-input-mono cat-color-hex" aria-label="Foreground color hex value">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Light foreground</span>
+            <div class="color-field">
+              <input type="color" id="theme-light-foreground" value="#BEC4CD" class="color-picker"
+                aria-label="Light foreground color picker">
+              <input type="text" id="theme-light-foreground-hex" maxlength="7" placeholder="#BEC4CD"
+                class="field-input field-input-mono cat-color-hex" aria-label="Light foreground color hex value">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Accent</span>
+            <div class="color-field">
+              <input type="color" id="theme-accent" value="#CCE6FF" class="color-picker"
+                aria-label="Accent color picker">
+              <input type="text" id="theme-accent-hex" maxlength="7" placeholder="#CCE6FF"
+                class="field-input field-input-mono cat-color-hex" aria-label="Accent color hex value">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Category text</span>
+            <div class="color-field">
+              <input type="color" id="theme-category-text" value="#003450" class="color-picker"
+                aria-label="Category text color picker">
+              <input type="text" id="theme-category-text-hex" maxlength="7" placeholder="#003450"
+                class="field-input field-input-mono cat-color-hex" aria-label="Category text color hex value">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="panel-footer">
+        <button id="reset-defaults-btn" type="button" class="btn btn-secondary">
+          <span data-design-text-token="label-lg">Reset Defaults</span>
+        </button>
+        <button id="done-customize-btn" type="button" class="btn btn-primary">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <template id="icon-library">
+    <svg data-icon="edit" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </svg>
+    <svg data-icon="trash" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+    </svg>
+    <svg data-icon="trashFilled" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 6.38597C3 5.90152 3.34538 5.50879 3.77143 5.50879L6.43567 5.50832C6.96502 5.49306 7.43202 5.11033 7.61214 4.54412C7.61688 4.52923 7.62232 4.51087 7.64185 4.44424L7.75665 4.05256C7.8269 3.81241 7.8881 3.60318 7.97375 3.41617C8.31209 2.67736 8.93808 2.16432 9.66147 2.03297C9.84457 1.99972 10.0385 1.99986 10.2611 2.00002H13.7391C13.9617 1.99986 14.1556 1.99972 14.3387 2.03297C15.0621 2.16432 15.6881 2.67736 16.0264 3.41617C16.1121 3.60318 16.1733 3.81241 16.2435 4.05256L16.3583 4.44424C16.3778 4.51087 16.3833 4.52923 16.388 4.54412C16.5682 5.11033 17.1278 5.49353 17.6571 5.50879H20.2286C20.6546 5.50879 21 5.90152 21 6.38597C21 6.87043 20.6546 7.26316 20.2286 7.26316H3.77143C3.34538 7.26316 3 6.87043 3 6.38597Z" fill="currentColor" />
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5956 22.0001H12.4044C15.1871 22.0001 16.5785 22.0001 17.4831 21.1142C18.3878 20.2283 18.4803 18.7751 18.6654 15.8686L18.9321 11.6807C19.0326 10.1037 19.0828 9.31524 18.6289 8.81558C18.1751 8.31592 17.4087 8.31592 15.876 8.31592H8.12404C6.59127 8.31592 5.82488 8.31592 5.37105 8.81558C4.91722 9.31524 4.96744 10.1037 5.06788 11.6807L5.33459 15.8686C5.5197 18.7751 5.61225 20.2283 6.51689 21.1142C7.42153 22.0001 8.81289 22.0001 11.5956 22.0001ZM10.2463 12.1886C10.2051 11.7548 9.83753 11.4382 9.42537 11.4816C9.01321 11.525 8.71251 11.9119 8.75372 12.3457L9.25372 17.6089C9.29494 18.0427 9.66247 18.3593 10.0746 18.3159C10.4868 18.2725 10.7875 17.8856 10.7463 17.4518L10.2463 12.1886ZM14.5746 11.4816C14.9868 11.525 15.2875 11.9119 15.2463 12.3457L14.7463 17.6089C14.7051 18.0427 14.3375 18.3593 13.9254 18.3159C13.5132 18.2725 13.2125 17.8856 13.2537 17.4518L13.7537 12.1886C13.7949 11.7548 14.1625 11.4382 14.5746 11.4816Z" fill="currentColor" />
+    </svg>
+    <svg data-icon="alignLeft" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="21" x2="3" y1="6" y2="6" />
+      <line x1="15" x2="3" y1="12" y2="12" />
+      <line x1="17" x2="3" y1="18" y2="18" />
+    </svg>
+    <svg data-icon="alignCenter" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="21" x2="3" y1="6" y2="6" />
+      <line x1="17" x2="7" y1="12" y2="12" />
+      <line x1="19" x2="5" y1="18" y2="18" />
+    </svg>
+    <svg data-icon="alignRight" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="21" x2="3" y1="6" y2="6" />
+      <line x1="21" x2="9" y1="12" y2="12" />
+      <line x1="21" x2="7" y1="18" y2="18" />
+    </svg>
+    <svg data-icon="close" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+    <svg data-icon="add" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+    <svg data-icon="addCircle" class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 12h8" />
+      <path d="M12 8v8" />
+    </svg>
+    <svg data-icon="arrowOutward" class="svg-icon-sm link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+    <svg data-icon="eye" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+    <svg data-icon="eyeOff" class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
