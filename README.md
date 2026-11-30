@@ -1,48 +1,48 @@
-# Startpage
+# Newtab
 
-Flat minimal start page made for elegant look and simple at same time.
-there is more than branch every one have a unique ui.
+A flat, minimal start page for the browser new tab: live clock, editable quote,
+real weather, and bookmark categories with user-defined hex colors.
+Everything is saved locally in your browser.
 
-![Flat startpage look!](/scrot.png)
+## Features
 
-## Pack as web-ext
-1.  Clone the repo
+- Live clock and date, editable quote, real weather for a location you enter
+- Search bar (DuckDuckGo or Google) plus bookmark filter (`/` to focus)
+- Bookmark categories: user-defined hex colors, drag to reorder, add/delete
+- Customizable theme (background, surface, text, accent) with dark/light mode
+- Adjustable content width and categories per row
+- Fully offline except for weather lookups
+
+## Develop
+
 ```
-git clone https://github.com/mahmoudk1000/startpage.git
-```
-
-2.  You need to install web--ext tool by runing terminal<br>
-```
-sudo npm install -g web-ext
-```
-
-3.  Check Firefox [ext-packing guide](https://extensionworkshop.com/)<br>
-
-4. Last step run in terminal in same dir where repo cloned
-```
-web-ext sign --api-key "YOUR_USER_KEY" --api-secret "YOUR_SECRET"
+npm install
+npm start
 ```
 
-## Weather
-For setting up the Weather widget you're going to need an API Key in: https://openweathermap.org/. Once you have your Key you'll need to set yourlatitude and longitude, you can use: https://www.latlong.net/ to get them. Then you just have to fill them in the weather.js in the js folder:
-```js
-// Use your own key for the Weather, Get it here: https://openweathermap.org/
-const key = "XXXXXXXXXXXXXXXXXXXXXXXXXXX";
+`npm start` builds the extension and runs it in a live Firefox profile.
+Lint and format with Biome: `npm run lint`, `npm run format`.
 
-setPosition();
+## Build and sign
 
-function setPosition(position) {
-  // Here you can change your position
-  // You can use https://www.latlong.net/ to get it! (I use San Francisco as an example)
-  let latitude = 37.774929;
-  let longitude = -122.419418;
-
-  getWeather(latitude, longitude);
-}
+```
+npm run build:xpi
 ```
 
+produces the artifact in `web-ext-artifacts/`. To sign and upload to Firefox
+(needs a [Mozilla API key](https://addons.mozilla.org/en-US/developers/)):
 
-## Credits
+```
+export FIREFOX_JWT_ISSUER="YOUR_API_KEY"
+export FIREFOX_JWT_SECRET="YOUR_API_SECRET"
+npm run sign
+```
 
-[migueravila/Bento](https://github.com/migueravila/Bento) For time, date and weather script and weather guide.<br>
-[MCotocel/startpage](https://github.com/MCotocel/startpage) For DuckDuckGo search script
+The GitHub release workflow does this automatically on push to `main`.
+
+## Layout
+
+- `src/` — `index.html`, `style.css`, and TypeScript modules in `src/ts/`
+- `public/` — binary assets (fonts, images)
+- `dist/` — built, loadable extension (TypeScript compiles to native ES
+  modules with `tsc`, no bundler); `web-ext` always runs against `--source-dir dist`
