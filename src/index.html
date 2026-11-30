@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newtab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div>
+        <span class="brand-title" data-design-text-token="title-md">H O M E</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="customize-toggle" type="button" class="btn btn-primary">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span data-design-text-token="label-lg">Customize</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Hero Banner: Quote + Live Clock & Date/Weather -->
+      <section aria-label="Daily overview" class="hero-card">
+        <div class="hero-accent-bar" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="quote-wrap">
+            <h1 id="quote-text" class="quote-text" data-design-text-token="headline-lg">
+              The internet is, where knowledge flows freely, but so does misinformation.
+            </h1>
+          </div>
+
+          <div class="clock-wrap">
+            <div id="live-clock" class="live-clock" data-design-text-token="display-lg">
+              09:13
+            </div>
+            <div class="meta-row">
+              <span id="live-date" data-design-text-token="label-sm">Sat, 28 Nov</span>
+              <span aria-hidden="true">•</span>
+              <span id="weather-display" class="weather-chip" data-design-text-token="label-sm">
+                <svg class="svg-icon-sm weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <span id="weather-text">18°C • Clear</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toggleable Search Bar Under Quote Box -->
+      <section id="search-section" aria-label="Bookmark search">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input id="quick-filter" type="search" placeholder="Filter bookmarks... (press / or ?)"
+            aria-label="Filter bookmarks" class="search-input">
+        </label>
+      </section>
+
+      <!-- Bookmark Categories Grid -->
+      <section aria-label="Bookmark categories">
+        <div id="categories-grid" class="categories-grid">
+          <!-- Categories rendered dynamically from localStorage -->
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Three-Tab Customization Overlay -->
+  <div id="customize-overlay" class="customize-backdrop hidden">
+    <section id="customize-panel" role="dialog" aria-modal="true" aria-labelledby="customize-panel-title"
+      class="customize-panel">
+      <header class="panel-header">
+        <div>
+          <h2 id="customize-panel-title" class="panel-title" data-design-text-token="headline-md">Customize
+            Startpage</h2>
+          <p class="panel-subtitle" data-design-text-token="body-sm">All changes are saved automatically in your
+            browser.</p>
+        </div>
+        <button id="close-customize-btn" type="button" aria-label="Close customization menu" class="btn-icon">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Tabs -->
+      <div role="tablist" aria-label="Customization sections" class="tabs-bar">
+        <button id="tab-general" role="tab" type="button" aria-selected="true" aria-controls="panel-general"
+          data-tab="general" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">General &amp; Header</span>
+        </button>
+
+        <button id="tab-categories" role="tab" type="button" aria-selected="false" aria-controls="panel-categories"
+          data-tab="categories" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+            <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+          </svg>
+          <span data-design-text-token="label-lg">Categories</span>
+        </button>
+
+        <button id="tab-links" role="tab" type="button" aria-selected="false" aria-controls="panel-links"
+          data-tab="links" class="tab-btn">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Links</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: General & Header -->
+      <div id="panel-general" role="tabpanel" aria-labelledby="tab-general" class="tab-panel">
+        <label class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Header Quote</span>
+          <textarea id="opt-quote" rows="2" class="field-input"></textarea>
+        </label>
+
+        <div class="inline-grid">
+          <label class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Weather Label</span>
+            <input id="opt-weather" type="text" maxlength="32" class="field-input">
+          </label>
+
+          <div class="field-group">
+            <span class="field-label" data-design-text-token="label-lg">Clock Format</span>
+            <div class="setting-row setting-row--compact">
+              <span class="field-hint hint-strong" data-design-text-token="body-sm">24-hour clock</span>
+              <button id="opt-clock-24h" type="button" role="switch" aria-checked="true" aria-label="Use 24-hour clock"
+                class="toggle-switch">
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="field-label" data-design-text-token="label-lg">Show Search Bar</span>
+            <span class="field-hint" data-design-text-token="body-sm">Display the bookmark filter bar directly under
+              the quote box.</span>
+          </div>
+          <button id="opt-show-search" type="button" role="switch" aria-checked="true"
+            aria-label="Show search bar under quote box" class="toggle-switch">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Categories -->
+      <div id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" class="tab-panel hidden">
+        <div id="manage-categories-list" class="item-list"></div>
+
+        <form id="add-category-form" class="inline-form-card">
+          <span class="field-label" data-design-text-token="label-lg">Add New Category</span>
+          <div class="inline-grid inline-grid--center">
+            <input id="new-cat-name" type="text" required maxlength="24"
+              placeholder="Category name (e.g. DESIGN)" class="field-input">
+            <div class="color-field">
+              <input type="color" id="new-cat-color" value="#96CDFB" class="color-picker"
+                aria-label="Category color picker">
+              <input type="text" id="new-cat-color-hex" maxlength="7" placeholder="#96CDFB"
+                class="field-input field-input-mono cat-color-hex" aria-label="Category color hex value">
+            </div>
+          </div>
+          <div class="row-end">
+            <button type="submit" class="btn btn-primary">
+              <span data-design-text-token="label-lg">Add</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Links -->
+      <div id="panel-links" role="tabpanel" aria-labelledby="tab-links" class="tab-panel hidden">
+        <label class="field-group">
+          <span class="field-label" data-design-text-token="label-lg">Select Category</span>
+          <select id="links-cat-select" class="field-input"></select>
+        </label>
+
+        <div id="manage-links-list" class="item-list"></div>
+
+        <form id="add-link-form" class="inline-form-card">
+          <span class="field-label" data-design-text-token="label-lg">Add Bookmark Link</span>
+          <div class="inline-grid">
+            <input id="new-link-label" type="text" required maxlength="28" placeholder="Label (e.g. GitHub)"
+              class="field-input">
+            <input id="new-link-url" type="url" required inputmode="url" placeholder="https://github.com"
+              class="field-input field-input-mono">
+          </div>
+          <div class="row-end">
+            <button type="submit" class="btn btn-primary">
+              <span data-design-text-token="label-lg">Add Link</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <footer class="panel-footer">
+        <button id="reset-defaults-btn" type="button" class="btn btn-secondary">
+          <span data-design-text-token="label-lg">Reset Defaults</span>
+        </button>
+        <div class="panel-footer-actions">
+          <span id="panel-save-note" class="save-note" data-design-text-token="label-sm">Saved locally</span>
+          <button id="done-customize-btn" type="button" class="btn btn-primary">
+            <span data-design-text-token="label-lg">Done</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

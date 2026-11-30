@@ -1,5 +1,20 @@
 {
-  "dependencies": {
+  "name": "newtab",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Minimal start page made for elegant look and simple at same time.",
+  "type": "module",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "start": "npm run build && web-ext run --source-dir dist",
+    "build:xpi": "npm run build && web-ext build --source-dir dist --artifacts-dir web-ext-artifacts",
+    "sign": "npm run build && web-ext sign --source-dir dist --channel=unlisted --api-key=$FIREFOX_JWT_ISSUER --api-secret=$FIREFOX_JWT_SECRET"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
     "web-ext": "^7.11.0"
   }
 }
