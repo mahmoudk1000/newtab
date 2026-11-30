@@ -2,19 +2,21 @@
 name: Releases
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-      - name: Install dependencies
-        run: npm install
+          node-version: '24'
+          cache: npm
+      - name: Dependencies
+        run: npm ci
       - name: Install web-ext
         run: npm install --global web-ext
       - name: Extract version from manifest.json
@@ -22,11 +24,8 @@ jobs:
         run: |
           version=$(jq -r '.version' manifest.json)
           echo "VERSION=$version" >> $GITHUB_ENV
-      - name: Inject environment variables into weather.js
-        run: |
-          sed -i 's/const key = "";/const key = "${{ secrets.KEY }}";/' js/weather.js
-          sed -i 's/const latitude = 0;/const latitude = ${{ secrets.LATITUDE }};/' js/weather.js
-          sed -i 's/const longitude = 0;/const longitude = ${{ secrets.LONGITUDE }};/' js/weather.js
+      - name: Build
+        run: npm run build
       - name: Build and Sign Extension
         id: build
         env:
@@ -34,6 +33,7 @@ jobs:
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
         run: |
           web-ext sign \
+            --source-dir dist \
             --channel=unlisted \
             --api-key=$FIREFOX_JWT_ISSUER \
             --api-secret=$FIREFOX_JWT_SECRET | tee >(cat) | \
@@ -41,18 +41,18 @@ jobs:
               xargs -I {} echo "EXTENSION_ID={}" >> $GITHUB_ENV
       - name: Prep Artifact
         run: |
-          mv web-ext-artifacts/*.xpi web-ext-artifacts/startpage-${{ env.VERSION }}.xpi
-      - name: Generate SHA-256 SRI hash for xpi file
+          mv web-ext-artifacts/*.xpi web-ext-artifacts/newtab-${{ env.VERSION }}.xpi
+      - name: Generate SHA-256 SRI
         id: generate_sri
         run: |
-          SHA256_HASH=$(openssl dgst -sha256 -binary web-ext-artifacts/startpage-${{ env.VERSION }}.xpi | \
+          SHA256_HASH=$(openssl dgst -sha256 -binary web-ext-artifacts/newtab-${{ env.VERSION }}.xpi | \
             openssl base64 -A)
           echo "SRI_HASH=sha256-$SHA256_HASH" >> $GITHUB_ENV
       - name: Release
-        uses: ncipollo/release-action@v1.14.0
+        uses: ncipollo/release-action@v1.21.0
         with:
           tag: ${{ env.VERSION }}
-          artifacts: web-ext-artifacts/startpage-${{ env.VERSION }}.xpi
+          artifacts: web-ext-artifacts/newtab-${{ env.VERSION }}.xpi
           allowUpdates: true
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
